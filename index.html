@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Ryzen External">
+  <title>mig External</title>
+  <style>
+  :root{
+    --panel-w: 340px;
+    --panel-bg: #0a0a0a;
+    --item-bg: #161616;
+    --item-bg-hover:#1e1e1e;
+    --text:#e9e9e9;
+    --muted:#a9a9a9;
+    --white:#ffffff;
+    --accent:#ffffff;
+    --radius:18px;
+  }
+
+  *{ box-sizing:border-box; font-family: Arial, Helvetica, sans-serif; }
+  html,body{ height:100%; margin:0; background:#000; color:var(--text); overflow:hidden; }
+
+  .wrap{
+    min-height:100%;
+    display:grid;
+    place-items:center;
+    padding:24px;
+  }
+
+  .panel{
+    position:relative;
+    width:min(100vw, var(--panel-w));
+    background:var(--panel-bg);
+    border-radius:var(--radius);
+    padding:20px 18px 22px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);
+    isolation:isolate;
+  }
+
+  .panel::before{
+    content:"";
+    position:absolute;
+    inset:-3px;
+    border-radius:calc(var(--radius) + 3px);
+    pointer-events:none;
+    box-shadow:0 0 0 2px var(--accent),0 0 40px 10px rgba(255,255,255,.35);
+    animation:pulse 1.4s ease-in-out infinite;
+    z-index:-1;
+  }
+
+  @keyframes pulse{
+    0%{ box-shadow:0 0 0 2px var(--accent),0 0 25px 8px rgba(255,255,255,.3); }
+    50%{ box-shadow:0 0 0 2px var(--accent),0 0 55px 20px rgba(255,255,255,.8); }
+    100%{ box-shadow:0 0 0 2px var(--accent),0 0 25px 8px rgba(255,255,255,.3); }
+  }
+
+  .title{ text-align:center; font-size:20px; font-weight:700; margin:2px 0 16px; }
+
+  .list{ display:grid; gap:12px; margin-bottom:16px; }
+
+  .item{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--item-bg); padding:14px; border-radius:14px;
+    cursor:pointer; transition:.2s;
+  }
+  .item:hover{ background:var(--item-bg-hover); }
+  .label{ font-size:15px; }
+
+  .dot{
+    width:22px; height:22px; border-radius:50%; border:2px solid #3a3a3a;
+    display:grid; place-items:center; cursor:pointer; background:transparent; transition:.2s;
+  }
+  .dot svg{ width:14px; height:14px; display:none; }
+  .dot.active{ background:#000; border-color:#6f6f6f; }
+  .dot.active svg{ display:block; fill:#fff; }
+
+  .slider-card{ background:var(--item-bg); padding:14px; border-radius:14px; }
+  .slider-head{ display:flex; justify-content:space-between; margin-bottom:10px; }
+  .value{ font-size:14px; }
+
+  input[type="range"]{ width:100%; appearance:none; height:4px; background:#2a2a2a; border-radius:999px; }
+  input[type="range"]::-webkit-slider-thumb{ appearance:none; width:18px; height:18px; background:#333; border-radius:50%; border:2px solid #777; }
+
+  .inject{ width:100%; margin-top:16px; background:var(--white); color:#000; border:0; padding:14px; border-radius:14px; font-weight:700; cursor:pointer; }
+
+  /* ===== LOGIN STYLES ===== */
+  #loginPanel{
+    display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:12px; width:100%;
+  }
+  #keyInput{
+    width:100%; padding:12px; border-radius:12px; border:1px solid #333; background:var(--item-bg); color:var(--text); font-size:15px;
+    letter-spacing: 3px; /* Espaçamento para melhor visualização dos asteriscos */
+  }
+  #keyInput::placeholder{
+    letter-spacing: normal; /* Espaçamento normal para o placeholder */
+  }
+  #loginBtn{
+    width:100%; padding:14px; border:none; border-radius:12px; background:var(--white); color:#000; font-weight:700; cursor:pointer;
+  }
+  #loginBtn:hover{ background:#e0e0e0; }
+  #err{ color:#ff4444; display:none; text-align:center; font-size:14px; }
+</style>
+ </head>
+ <body>
+  <div class="wrap">
+   <div class="panel">
+    <div id="loginPanel">
+     <div class="title">Digite sua key</div>
+     <input type="password" id="keyInput" placeholder="Digite sua KEY" autocomplete="off">
+     <button id="loginBtn">Entrar</button>
+     <div id="err">KEY inválida!</div>
+    </div>
+    <div id="painel" style="display:none;">
+     <div class="title">Miguelaux7
+     </div>
+     <div class="list">
+      <div class="item">
+       <div class="label">Aumentar a precisão</div>
+       <button class="dot">
+        <svg viewBox="0 0 24 24">
+         <path d="M20.285 6.709a1 1 0 0 1 .006 1.414l-9.57 9.66a1 1 0 0 1-1.428 0L3.71 11.8a1 1 0 1 1 1.414-1.415l4.02 4.02 8.86-8.95a1 1 0 0 1 1.28-.747z" />
+        </svg>
+       </button>
+      </div>
+      <div class="item">
+       <div class="label">Reduzir recuo</div>
+       <button class="dot">
+        <svg viewBox="0 0 24 24">
+         <path d="M20.285 6.709a1 1 0 0 1 .006 1.414l-9.57 9.66a1 1 0 0 1-1.428 0L3.71 11.8a1 1 0 1 1 1.414-1.415l4.02 4.02 8.86-8.95a1 1 0 0 1 1.28-.747z" />
+        </svg>
+       </button>
+      </div>
+      <div class="item">
+       <div class="label">Estabilizar mira</div>
+       <button class="dot">
+        <svg viewBox="0 0 24 24">
+         <path d="M20.285 6.709a1 1 0 0 1 .006 1.414l-9.57 9.66a1 1 0 0 1-1.428 0L3.71 11.8a1 1 0 1 1 1.414-1.415l4.02 4.02 8.86-8.95a1 1 0 0 1 1.28-.747z" />
+        </svg>
+       </button>
+      </div>
+      <div class="item">
+       <div class="label">Ativar FPS</div>
+       <button class="dot">
+        <svg viewBox="0 0 24 24">
+         <path d="M20.285 6.709a1 1 0 0 1 .006 1.414l-9.57 9.66a1 1 0 0 1-1.428 0L3.71 11.8a1 1 0 1 1 1.414-1.415l4.02 4.02 8.86-8.95a1 1 0 0 1 1.28-.747z" />
+        </svg>
+       </button>
+      </div>
+     </div>
+     <div class="slider-card">
+      <div class="slider-head">
+       <div>Nível da precisão</div>
+       <div class="value" id="precOut">5</div>
+      </div>
+      <input id="prec" type="range" min="0" max="10" value="5">
+     </div>
+     <button class="inject" id="injectBtn">Injetar funções</button>
+    </div>
+   </div>
+  </div>
+  <script>
+  const VALID_KEY = "M";
+
+  const loginPanel = document.getElementById("loginPanel");
+  const painel = document.getElementById("painel");
+  const keyInput = document.getElementById("keyInput");
+  const loginBtn = document.getElementById("loginBtn");
+  const errBox = document.getElementById("err");
+
+  // Login ao pressionar Enter
+  keyInput.addEventListener("keypress", (e)=>{
+    if(e.key === "Enter") loginBtn.click();
+  });
+
+  loginBtn.addEventListener("click", ()=>{
+    const key = keyInput.value.trim();
+    if(key === VALID_KEY){
+      errBox.style.display = "none";
+      loginPanel.style.display = "none";
+      painel.style.display = "block";
+    } else {
+      errBox.style.display = "block";
+      keyInput.value = ""; // Limpa o campo em caso de erro
+    }
+  });
+
+  // Painel JS
+  document.querySelectorAll('.dot').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btn.classList.toggle('active');
+    });
+  });
+
+  const range = document.getElementById('prec');
+  const out = document.getElementById('precOut');
+  range.addEventListener('input', ()=> out.textContent = range.value );
+
+  function openFreeFire() {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      const packages = [
+        "com.dts.freefireth",
+        "com.dts.freefiremax"
+      ];
+
+      for (const pkg of packages) {
+        try {
+          window.location.href =
+            `intent://freefire/#Intent;scheme=freefire;package=${pkg};end`;
+          return;
+        } catch(e){}
+      }
+
+      window.location.href =
+        "https://instagram.com/zxbrnjj";
+      return;
+    }
+
+    if (isIOS) {
+      const scheme = "freefire://";
+      const store  = "https://apps.apple.com/app/id1300146617";
+
+      let opened = false;
+
+      const iframe = document.createElement("iframe");
+      iframe.style.display = "none";
+      iframe.src = scheme;
+      document.body.appendChild(iframe);
+
+      setTimeout(()=>{
+        if(!opened) window.location.href = store;
+        document.body.removeChild(iframe);
+      },1300);
+
+      window.addEventListener("blur", ()=> opened = true, {once:true});
+      return;
+    }
+
+    window.location.href =
+      "https://instagram.com/zxbrnjj";
+  }
+
+  document.getElementById('injectBtn').addEventListener('click', openFreeFire);
+</script>
+ </body>
+  </html>
